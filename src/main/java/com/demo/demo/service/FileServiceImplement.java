@@ -79,7 +79,14 @@ public class FileServiceImplement implements FileServiceInterface{
     }
 
     @Override
-    public Byte[] afficherImage(String fileName) {
-        return new Byte[0];
+    public byte[] afficherImage(String filename) {
+        try{
+            Path filePath=imagePath.resolve(filename);
+            return Files.readAllBytes(filePath);
+        }
+        catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
+
 }
